@@ -1,5 +1,6 @@
 from typing import TypedDict 
 from langgraph.graph import START, END, StateGraph
+from langgraph.types import Command                                         # NEW
 from langgraph.types import interrupt
 from langgraph_checkpoint_poc.agent import MODEL_ID, client              
 
@@ -37,6 +38,3 @@ def build_hitl_graph(checkpointer=None):
     # builder.compile graph ko runnable banata hain
     return builder.compile(checkpointer=checkpointer)                                                        
 
-
-
-uv run python -c "from langgraph.checkpoint.memory import InMemorySaver; from langgraph_checkpoint_poc.hitl_agent import build_hitl_graph; g = build_hitl_graph(InMemorySaver()); out = g.invoke({'request': 'Order #501 damaged, refund ₹2500'}, {'configurable': {'thread_id': 'test-1'}}); print('Paused at interrupt:', '__interrupt__' in out, '| Plan:', out['__interrupt__'][0].value)"
